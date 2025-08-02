@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="html-element">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="title">معدلي - حاسبة المعدل الجامعي للطلاب الجزائريين</title>
+    <meta name="description" content="معدلي: حاسبة المعدل الجامعي للطلاب الجزائريين. احسب معدلك بدقة، تابع درجاتك، واحصل على نصائح أكاديمية بسهولة وأناقة.">
+    <meta name="keywords" content="حاسبة المعدل الجامعي, معدلي, GPA calculator, الطلاب الجزائريين, حساب المعدل, درجات جامعية">
+    <meta name="author" content="معدلي">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.mygpa.dz/" />
+    <link rel="alternate" hreflang="ar" href="https://www.mygpa.dz/ar/" />
+    <link rel="alternate" hreflang="en" href="https://www.mygpa.dz/en/" />
+    <link rel="alternate" hreflang="fr" href="https://www.mygpa.dz/fr/" />
+    <meta property="og:title" content="معدلي - حاسبة المعدل الجامعي">
+    <meta property="og:description" content="حاسبة المعدل الجامعي الأولى للطلاب الجزائريين، مصممة لتسهيل متابعة أدائك الأكاديمي بدقة وأناقة.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.mygpa.dz/">
+    <meta property="og:image" content="https://www.mygpa.dz/images/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="معدلي - حاسبة المعدل الجامعي">
+    <meta name="twitter:description" content="احسب معدلك الجامعي بسهولة ودقة مع معدلي، المنصة المصممة للطلاب الجزائريين.">
+    <meta name="twitter:image" content="https://www.mygpa.dz/images/twitter-image.jpg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Roboto:wght@300;400;700&family=Amiri:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "معدلي - حاسبة المعدل الجامعي",
+        "description": "حاسبة المعدل الجامعي للطلاب الجزائريين، تتيح حساب المعدل بدقة، إدارة الدرجات، وتقديم نصائح أكاديمية.",
+        "url": "https://www.mygpa.dz/",
+        "applicationCategory": "Education",
+        "operatingSystem": "All",
+        "inLanguage": ["ar", "en", "fr"],
+        "author": {
+            "@type": "Organization",
+            "name": "معدلي"
+        },
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "DZD"
+        }
+    }
+    </script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4F46E5',
+                        secondary: '#10B981',
+                        accent: '#FBBF24',
+                        bgLight: '#F9FAFB',
+                        bgDark: '#1F2937',
+                        gradientStart: '#6B7280',
+                        gradientEnd: '#3B82F6',
+                    },
+                    fontFamily: {
+                        sans: ['Cairo', 'Roboto', 'sans-serif'],
+                        amiri: ['Amiri', 'serif'],
+                        playfair: ['Playfair Display', 'serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px rgba(0, 0, 0, 0.1)',
+                        'softer': '0 8px 32px rgba(0, 0, 0, 0.08)',
+                        'card': '0 10px 30px rgba(0, 0, 0, 0.05)',
+                        'input-mobile': '0 2px 8px rgba(0, 0, 0, 0.1)',
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.6s ease-out',
+                        'slide-up': 'slideUp 0.6s ease-out',
+                        'pulse': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        pulse: {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0.5' },
+                        },
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.95), rgba(34, 197, 94, 0.85)), url('https://source.unsplash.com/random/1600x900?education') center/cover no-repeat fixed;
+        }
+        .glassmorphism {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .btn-primary {
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+        input, select, textarea, button {
+            direction: inherit;
+            text-align: inherit;
+            transition: box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        input:focus, select:focus, textarea:focus {
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+        }
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .gpa-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .gpa-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, var(--tw-gradient-stops));
+        }
+        .course, .course-header {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .course input, .course select, .gpa-card select {
+            font-size: 0.75rem;
+            padding: 0.4rem 0.6rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .course select, .gpa-card select {
+            padding-right: 1.5rem;
+        }
+        .course .relative {
+            position: relative;
+        }
+        .course svg, .gpa-card .relative svg {
+            width: 0.8rem;
+            height: 0.8rem;
+            position: absolute;
+            right: 0.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        .button-container {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        @media (min-width: 640px) {
+            .button-container {
+                flex-direction: row;
+                gap: 1rem;
+            }
+        }
+        .button-container button {
+            width: 100%;
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+        @media (min-width: 640px) {
+            .button-container button {
+                width: auto;
+            }
+        }
+        .course-header {
+            font-weight: 600;
+            color: #4F46E5;
+            font-size: 0.75rem;
+        }
+        .fancy-logo {
+            font-size: 1.75rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #4F46E5, #10B981);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        .fancy-logo.ar {
+            font-family: 'Amiri', serif;
+        }
+        .fancy-logo.en, .fancy-logo.fr {
+            font-family: 'Playfair Display', serif;
+        }
+        @media (max-width: 640px) {
+            .course, .course-header {
+                grid-template-columns: 2fr 1fr 1fr 1fr;
+                gap: 0.3rem;
+            }
+            .course input, .course select, .gpa-card select {
+                font-size: 0.7rem;
+                padding: 0.3rem 0.5rem;
+            }
+            .course svg, .gpa-card .relative svg {
+                width: 0.7rem;
+                height: 0.7rem;
+                right: 0.4rem;
+            }
+            .course-header {
+                font-size: 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased bg-bgLight dark:bg-bgDark text-gray-900 dark:text-gray-100 transition-colors duration-300">
+    <nav class="fixed top-0 w-full bg-white/80 dark:bg-bgDark/80 glassmorphism shadow-soft z-50" role="navigation" aria-label="Main navigation">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0">
+                    <a href="#home" aria-label="معدلي - الصفحة الرئيسية">
+                        <span class="fancy-logo ar" data-i18n-brand>معدلي</span>
+                    </a>
+                </div>
+                <div class="hidden md:flex space-x-8 space-x-reverse">
+                    <a href="#home" class="text-gray-700 dark:text-gray-200 hover:text-primary dark:hover:text-indigo-400 font-semibold transition duration-300" data-i18n="nav-home">الرئيسية</a>
+                    <a href="#services" class="text-gray-700 dark:text-gray-200 hover:text-primary dark:hover:text-indigo-400 font-semibold transition duration-300" data-i18n="nav-services">خدماتنا</a>
+                    <a href="#gpa-calculator" class="text-gray-700 dark:text-gray-200 hover:text-primary dark:hover:text-indigo-400 font-semibold transition duration-300" data-i18n="nav-gpa-calculator">حاسبة المعدل</a>
+                    <a href="#about" class="text-gray-700 dark:text-gray-200 hover:text-primary dark:hover:text-indigo-400 font-semibold transition duration-300" data-i18n="nav-about">عن معدلي</a>
+                    <a href="#contact" class="text-gray-700 dark:text-gray-200 hover:text-primary dark:hover:text-indigo-400 font-semibold transition duration-300" data-i18n="nav-contact">تواصل معنا</a>
+                </div>
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <div class="relative">
+                        <select id="language-select" class="p-2 pr-8 rounded-lg bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-gray-200 focus:outline-none border-none appearance-none" aria-label="اختيار اللغة">
+                            <option value="ar" data-i18n="lang-ar">العربية</option>
+                            <option value="en" data-i18n="lang-en">English</option>
+                            <option value="fr" data-i18n="lang-fr">Français</option>
+                        </select>
+                        <svg class="absolute right-2 top-3 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </div>
+                    <button id="theme-toggle" class="text-gray-700 dark:text-gray-200 hover:text-primary dark:hover:text-indigo-400 focus:outline-none" title="تبديل الوضع" data-i18n-title="theme-toggle" aria-label="تبديل الوضع بين الفاتح والداكن">
+                        <svg id="theme-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                        </svg>
+                    </button>
+                    <div class="md:hidden">
+                        <button id="mobile-menu-btn" class="text-gray-700 dark:text-gray-200 hover:text-primary dark:hover:text-indigo-400 focus:outline-none" aria-label="تبديل قائمة الهاتف المحمول">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white/90 dark:bg-bgDark/90 glassmorphism shadow-soft">
+            <div class="px-4 pt-2 pb-3 space-y-1">
+                <a href="#home" class="block text-gray-700 dark:text-gray-200 hover:text-primary dark:hover:text-indigo-400 font-semibold py-2" data-i18n="nav-home">الرئيسية</a>
+                <a href="#services" class="block text-gray-700 dark:text-gray-200 hover:text-primary dark:hover:text-indigo-400 font-semibold py-2" data-i18n="nav-services">خدماتنا</a>
+                <a href="#gpa-calculator" class="block text-gray-700 dark:text-gray-200 hover:text-primary dark:hover:text-indigo-400 font-semibold py-2" data-i18n="nav-gpa-calculator">حاسبة المعدل</a>
+                <a href="#about" class="block text-gray-700 dark:text-gray-200 hover:text-primary dark:hover:text-indigo-400 font-semibold py-2" data-i18n="nav-about">عن معدلي</a>
+                <a href="#contact" class="block text-gray-700 dark:text-gray-200 hover:text-primary dark:hover:text-indigo-400 font-semibold py-2" data-i18n="nav-contact">تواصل معنا</a>
+            </div>
+        </div>
+    </nav>
+    <main>
+        <header id="home" class="hero-bg h-screen flex items-center justify-center text-white">
+            <div class="text-center max-w-3xl mx-auto px-4 animate-on-scroll">
+                <h1 class="text-4xl md:text-6xl font-bold mb-4 animate-slide-up" data-i18n="hero-title">مرحبًا بك في معدلي</h1>
+                <p class="text-lg md:text-2xl mb-8 font-light" data-i18n="hero-subtitle">حاسبة المعدل الجامعي الأولى للطلاب الجزائريين، مصممة بأناقة لتسهيل متابعة أدائك الأكاديمي بدقة</p>
+                <a href="#gpa-calculator" class="inline-block bg-primary text-white font-semibold py-3 px-8 rounded-full hover:bg-indigo-700 btn-primary shadow-soft" data-i18n="hero-button">ابدأ الحساب الآن</a>
+            </div>
+        </header>
+        <section id="services" class="py-24 bg-bgLight dark:bg-bgDark">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-2xl md:text-5xl font-bold text-center text-gray-900 dark:text-white mb-16 animate-on-scroll" data-i18n="services-title">خدمات معدلي</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <article class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-softer hover:shadow-soft transition duration-300 animate-on-scroll">
+                        <h3 class="text-xl font-semibold text-primary dark:text-indigo-400 mb-4" data-i18n="service-1-title">حساب المعدل الدقيق</h3>
+                        <p class="text-gray-600 dark:text-gray-300" data-i18n="service-1-desc">احسب معدلك الجامعي بدقة عالية بناءً على نظام التقييم الجزائري.</p>
+                    </article>
+                    <article class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-softer hover:shadow-soft transition duration-300 animate-on-scroll">
+                        <h3 class="text-xl font-semibold text-primary dark:text-indigo-400 mb-4" data-i18n="service-2-title">إدارة الدرجات</h3>
+                        <p class="text-gray-600 dark:text-gray-300" data-i18n="service-2-desc">تابع درجاتك وساعاتك الدراسية بسهولة عبر واجهة أنيقة وسهلة الاستخدام.</p>
+                    </article>
+                    <article class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-softer hover:shadow-soft transition duration-300 animate-on-scroll">
+                        <h3 class="text-xl font-semibold text-primary dark:text-indigo-400 mb-4" data-i18n="service-3-title">نصائح أكاديمية</h3>
+                        <p class="text-gray-600 dark:text-gray-300" data-i18n="service-3-desc">احصل على نصائح دراسية مخصصة لتحسين أدائك الأكاديمي بفعالية.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <section id="gpa-calculator" class="py-24 bg-gradient-to-b from-bgLight to-gray-100 dark:from-bgDark dark:to-gray-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-2xl md:text-5xl font-bold text-center text-gray-900 dark:text-white mb-12 animate-on-scroll" data-i18n="gpa-title">حاسبة المعدل الجامعي</h2>
+                <div class="max-w-3xl mx-auto">
+                    <article class="gpa-card bg-white dark:bg-gray-800/95 p-6 sm:p-8 rounded-3xl shadow-card gradient-bg from-gradientStart/10 to-gradientEnd/10 animate-on-scroll">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                            <div class="relative">
+                                <svg class="absolute right-3 top-3 w-4 h-4 sm:w-5 sm:h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                                <select id="degree" class="w-full p-2 sm:p-3 pr-8 sm:pr-10 rounded-lg bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-gray-200 focus:outline-none border-none appearance-none text-base" aria-label="اختيار الطور الجامعي">
+                                    <option value="" disabled selected data-i18n="degree-placeholder">اختر الطور الجامعي</option>
+                                    <option value="license" data-i18n="degree-license">ليسانس</option>
+                                    <option value="master" disabled data-i18n="degree-master" title="قريبًا">ماستر</option>
+                                    <option value="doctorate" disabled data-i18n="degree-doctorate" title="قريبًا">دكتوراه</option>
+                                </select>
+                            </div>
+                            <div class="relative">
+                                <svg class="absolute right-3 top-3 w-4 h-4 sm:w-5 sm:h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                                <select id="year" class="w-full p-2 sm:p-3 pr-8 sm:pr-10 rounded-lg bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-gray-200 focus:outline-none border-none appearance-none text-base" disabled aria-label="اختيار السنة الدراسية">
+                                    <option value="" disabled selected data-i18n="year-placeholder">اختر السنة الدراسية</option>
+                                </select>
+                            </div>
+                            <div class="relative">
+                                <svg class="absolute right-3 top-3 w-4 h-4 sm:w-5 sm:h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                                <select id="semester" class="w-full p-2 sm:p-3 pr-8 sm:pr-10 rounded-lg bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-gray-200 focus:outline-none border-none appearance-none text-base" disabled aria-label="اختيار السداسي">
+                                    <option value="" disabled selected data-i18n="semester-placeholder">اختر السداسي</option>
+                                    <option value="first" data-i18n="semester-first">السداسي الأول</option>
+                                    <option value="second" data-i18n="semester-second">السداسي الثاني</option>
+                                </select>
+                            </div>
+                            <div class="relative">
+                                <svg class="absolute right-3 top-3 w-4 h-4 sm:w-5 sm:h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                                <select id="specialization" class="w-full p-2 sm:p-3 pr-8 sm:pr-10 rounded-lg bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-gray-200 focus:outline-none border-none appearance-none text-base" disabled aria-label="اختيار التخصص">
+                                    <option value="" disabled selected data-i18n="specialization-placeholder">اختر التخصص</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div id="courses-container" class="space-y-4 hidden">
+                            <div class="course-header">
+                                <span data-i18n="course-name-placeholder">اسم المادة</span>
+                                <span data-i18n="exam-grade-placeholder">درجة الإختبار</span>
+                                <span data-i18n="work-grade-placeholder">درجة الأعمال الموجهة</span>
+                                <span data-i18n="coefficient-placeholder">المعامل</span>
+                            </div>
+                            <div class="course">
+                                <div class="relative">
+                                    <input type="text" placeholder="اسم المادة" data-i18n-placeholder="course-name-placeholder" class="w-full p-2 sm:p-3 rounded-lg bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-gray-200 focus:outline-none border-none text-base shadow-input-mobile" readonly aria-label="اسم المادة">
+                                </div>
+                                <input type="number" placeholder="0-20" data-i18n-placeholder="exam-grade-placeholder" min="0" max="20" step="0.01" class="w-full p-2 sm:p-3 rounded-lg bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-gray-200 focus:outline-none border-none text-base shadow-input-mobile" aria-label="درجة الإختبار">
+                                <input type="number" placeholder="0-20" data-i18n-placeholder="work-grade-placeholder" min="0" max="20" step="0.01" class="w-full p-2 sm:p-3 rounded-lg bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-gray-200 focus:outline-none border-none text-base shadow-input-mobile" aria-label="درجة الأعمال الموجهة">
+                                <input type="number" placeholder="المعامل" data-i18n-placeholder="coefficient-placeholder" min="1" class="w-full p-2 sm:p-3 rounded-lg bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-gray-200 focus:outline-none border-none text-base shadow-input-mobile" readonly aria-label="المعامل">
+                            </div>
+                        </div>
+                        <div class="button-container mt-8">
+                            <button id="add-course" class="flex items-center justify-center bg-primary text-white font-semibold py-2 px-6 rounded-lg hover:bg-indigo-700 btn-primary shadow-soft hidden" data-i18n="add-course" aria-label="إضافة مادة جديدة">إضافة مادة</button>
+                            <button id="calculate-gpa" class="flex items-center justify-center bg-gradient-to-r from-secondary to-green-600 text-white font-semibold py-2 px-6 rounded-lg hover:from-green-600 hover:to-green-700 btn-primary shadow-soft hidden" data-i18n="calculate-gpa" aria-label="حساب المعدل الجامعي">حساب المعدل</button>
+                        </div>
+                        <div id="gpa-result" class="mt-6 text-center text-base sm:text-lg font-semibold text-gray-900 dark:text-gray-200 bg-gray-50 dark:bg-gray-700/50 p-4 rounded-lg animate-slide-up" aria-live="polite"></div>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <section id="about" class="py-24 bg-bgLight dark:bg-bgDark">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-2xl md:text-5xl font-bold text-center text-gray-900 dark:text-white mb-16 animate-on-scroll" data-i18n="about-title">عن معدلي</h2>
+                <p class="text-base sm:text-lg text-gray-600 dark:text-gray-300 text-center max-w-3xl mx-auto animate-on-scroll" data-i18n="about-desc">معدلي هي منصة مبتكرة مصممة خصيصًا للطلاب الجزائريين، تهدف إلى تبسيط حساب المعدل الجامعي وتوفير أدوات ونصائح تدعم نجاحك الأكاديمي بأسلوب عصري وسهل.</p>
+            </div>
+        </section>
+        <section id="contact" class="py-24 bg-gradient-to-r from-primary to-indigo-700 dark:from-indigo-800 dark:to-indigo-900 text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-2xl md:text-5xl font-bold text-center mb-16 animate-on-scroll" data-i18n="contact-title">تواصل مع فريق معدلي</h2>
+                <div class="max-w-lg mx-auto animate-on-scroll">
+                    <form class="space-y-6" aria-label="نموذج التواصل">
+                        <input type="text" placeholder="الاسم" data-i18n-placeholder="contact-name-placeholder" class="w-full p-2 sm:p-3 rounded-lg bg-white/10 dark:bg-gray-700/50 text-white placeholder-gray-300 focus:outline-none border-none text-base" aria-label="الاسم">
+                        <input type="email" placeholder="البريد الإلكتروني" data-i18n-placeholder="contact-email-placeholder" class="w-full p-2 sm:p-3 rounded-lg bg-white/10 dark:bg-gray-700/50 text-white placeholder-gray-300 focus:outline-none border-none text-base" aria-label="البريد الإلكتروني">
+                        <textarea placeholder="رسالتك" data-i18n-placeholder="contact-message-placeholder" rows="5" class="w-full p-2 sm:p-3 rounded-lg bg-white/10 dark:bg-gray-700/50 text-white placeholder-gray-300 focus:outline-none border-none text-base" aria-label="رسالتك"></textarea>
+                        <button type="submit" class="w-full bg-accent text-gray-900 font-semibold py-2 sm:py-3 rounded-lg hover:bg-yellow-400 btn-primary shadow-soft text-base" data-i18n="contact-submit" aria-label="إرسال الرسالة">إرسال</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="bg-gray-900 dark:bg-gray-950 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p data-i18n="footer">© 2025 معدلي - جميع الحقوق محفوظة</p>
+        </div>
+    </footer>
+    <script>
+        const translations = {
+            ar: {
+                title: "معدلي - حاسبة المعدل الجامعي",
+                brand: "معدلي",
+                "nav-home": "الرئيسية",
+                "nav-services": "خدماتنا",
+                "nav-gpa-calculator": "حاسبة المعدل",
+                "nav-about": "عن معدلي",
+                "nav-contact": "تواصل معنا",
+                "lang-ar": "العربية",
+                "lang-en": "English",
+                "lang-fr": "Français",
+                "theme-toggle": "تبديل الوضع",
+                "hero-title": "مرحبًا بك في معدلي",
+                "hero-subtitle": "حاسبة المعدل الجامعي الأولى للطلاب الجزائريين، مصممة بأناقة لتسهيل متابعة أدائك الأكاديمي بدقة",
+                "hero-button": "ابدأ الحساب الآن",
+                "services-title": "خدمات معدلي",
+                "service-1-title": "حساب المعدل الدقيق",
+                "service-1-desc": "احسب معدلك الجامعي بدقة عالية بناءً على نظام التقييم الجزائري.",
+                "service-2-title": "إدارة الدرجات",
+                "service-2-desc": "تابع درجاتك وساعاتك الدراسية بسهولة عبر واجهة أنيقة وسهلة الاستخدام.",
+                "service-3-title": "نصائح أكاديمية",
+                "service-3-desc": "احصل على نصائح دراسية مخصصة لتحسين أدائك الأكاديمي بفعالية.",
+                "gpa-title": "حاسبة المعدل الجامعي",
+                "degree-placeholder": "اختر الطور الجامعي",
+                "degree-license": "ليسانس",
+                "degree-master": "ماستر",
+                "degree-doctorate": "دكتوراه",
+                "year-placeholder": "اختر السنة الدراسية",
+                "semester-placeholder": "اختر السداسي",
+                "semester-first": "السداسي الأول",
+                "semester-second": "السداسي الثاني",
+                "specialization-placeholder": "اختر التخصص",
+                "course-name-placeholder": "اسم المادة",
+                "exam-grade-placeholder": "درجة الإختبار",
+                "work-grade-placeholder": "درجة الأعمال الموجهة",
+                "coefficient-placeholder": "المعامل",
+                "add-course": "إضافة مادة",
+                "calculate-gpa": "حساب المعدل",
+                "gpa-result-valid": "معدلك الجامعي: {{gpa}} من 20",
+                "gpa-result-invalid": "يرجى إدخال درجات ومعاملات صحيحة",
+                "about-title": "عن معدلي",
+                "about-desc": "معدلي هي منصة مبتكرة مصممة خصيصًا للطلاب الجزائريين، تهدف إلى تبسيط حساب المعدل الجامعي وتوفير أدوات ونصائح تدعم نجاحك الأكاديمي بأسلوب عصري وسهل.",
+                "contact-title": "تواصل مع فريق معدلي",
+                "contact-name-placeholder": "الاسم",
+                "contact-email-placeholder": "البريد الإلكتروني",
+                "contact-message-placeholder": "رسالتك",
+                "contact-submit": "إرسال",
+                "footer": "© 2025 معدلي - جميع الحقوق محفوظة",
+                courses: {
+                    license: {
+                        'جذع مشترك': {
+                            'السنة الأولى': {
+                                'السداسي الأول': [
+                                    { name: "المحاسبة المالية", coefficient: 3 },
+                                    { name: "الاقتصاد الجزئي", coefficient: 3 },
+                                    { name: "مدخل الإقتصاد", coefficient: 3 },
+                                    { name: "رياضيات", coefficient: 2 },
+                                    { name: "مدخل لعلم إجتماع المنظمات", coefficient: 1 },
+                                    { name: "مدخل للقانون", coefficient: 1 },
+                                    { name: "لغة أجنبية", coefficient: 1 },
+                                    { name: "احصاء", coefficient: 2 }
+                                ],
+                                'السداسي الثاني': [
+                                    { name: "المحاسبة المالية", coefficient: 3 },
+                                    { name: "الاقتصاد الجزئي", coefficient: 3 },
+                                    { name: "اقتصاد المؤسسة", coefficient: 2 },
+                                    { name: "تاريخ الفكر الاقتصادي", coefficient: 2 },
+                                    { name: "احصاء", coefficient: 2 },
+                                    { name: "رياضيات", coefficient: 2 },
+                                    { name: "إعلام آلي", coefficient: 1 },
+                                    { name: "قانون التجاري", coefficient: 1 },
+                                    { name: "لغة أجنبية", coefficient: 1 }
+                                ]
+                            }
+                        }
+                    }
+                }
+            },
+            en: {
+                title: "MyGPA - University GPA Calculator for Algerian Students",
+                brand: "MyGPA",
+                "nav-home": "Home",
+                "nav-services": "Our Services",
+                "nav-gpa-calculator": "GPA Calculator",
+                "nav-about": "About MyGPA",
+                "nav-contact": "Contact Us",
+                "lang-ar": "Arabic",
+                "lang-en": "English",
+                "lang-fr": "French",
+                "theme-toggle": "Toggle Theme",
+                "hero-title": "Welcome to MyGPA",
+                "hero-subtitle": "The first university GPA calculator for Algerian students, elegantly designed to easily track your academic performance with precision.",
+                "hero-button": "Start Calculating Now",
+                "services-title": "Our Services",
+                "service-1-title": "Accurate GPA Calculation",
+                "service-1-desc": "Calculate your university GPA with high precision based on the Algerian grading system.",
+                "service-2-title": "Grade Management",
+                "service-2-desc": "Track your grades and study hours easily through an elegant and user-friendly interface.",
+                "service-3-title": "Academic Tips",
+                "service-3-desc": "Get personalized study tips to effectively improve your academic performance.",
+                "gpa-title": "University GPA Calculator",
+                "degree-placeholder": "Select Degree Level",
+                "degree-license": "Bachelor",
+                "degree-master": "Master",
+                "degree-doctorate": "Doctorate",
+                "year-placeholder": "Select Academic Year",
+                "semester-placeholder": "Select Semester",
+                "semester-first": "First Semester",
+                "semester-second": "Second Semester",
+                "specialization-placeholder": "Select Specialization",
+                "course-name-placeholder": "Course Name",
+                "exam-grade-placeholder": "Exam Grade",
+                "work-grade-placeholder": "Directed Work Grade",
+                "coefficient-placeholder": "Coefficient",
+                "add-course": "Add Course",
+                "calculate-gpa": "Calculate GPA",
+                "gpa-result-valid": "Your GPA: {{gpa}} out of 20",
+                "gpa-result-invalid": "Please enter valid grades and coefficients",
+                "about-title": "About MyGPA",
+                "about-desc": "MyGPA is an innovative platform designed specifically for Algerian students, aiming to simplify university GPA calculation and provide tools and tips to support your academic success in a modern and easy way.",
+                "contact-title": "Contact the MyGPA Team",
+                "contact-name-placeholder": "Name",
+                "contact-email-placeholder": "Email",
+                "contact-message-placeholder": "Your Message",
+                "contact-submit": "Send",
+                "footer": "© 2025 MyGPA - All Rights Reserved",
+                courses: {
+                    license: {
+                        'Common Core': {
+                            'Year 1': {
+                                'First Semester': [
+                                    { name: "Financial Accounting", coefficient: 3 },
+                                    { name: "Microeconomics", coefficient: 3 },
+                                    { name: "Introduction to Economics", coefficient: 3 },
+                                    { name: "Mathematics", coefficient: 2 },
+                                    { name: "Introduction to Organizational Sociology", coefficient: 1 },
+                                    { name: "Introduction to Law", coefficient: 1 },
+                                    { name: "Foreign Language", coefficient: 1 },
+                                    { name: "Statistics", coefficient: 2 }
+                                ],
+                                'Second Semester': [
+                                    { name: "Financial Accounting", coefficient: 3 },
+                                    { name: "Microeconomics", coefficient: 3 },
+                                    { name: "Business Economics", coefficient: 2 },
+                                    { name: "History of Economic Thought", coefficient: 2 },
+                                    { name: "Statistics", coefficient: 2 },
+                                    { name: "Mathematics", coefficient: 2 },
+                                    { name: "Computer Science", coefficient: 1 },
+                                    { name: "Commercial Law", coefficient: 1 },
+                                    { name: "Foreign Language", coefficient: 1 }
+                                ]
+                            }
+                        }
+                    }
+                }
+            },
+            fr: {
+                title: "MonGPA - Calculateur de Moyenne Universitaire pour Étudiants Algériens",
+                brand: "MonGPA",
+                "nav-home": "Accueil",
+                "nav-services": "Nos Services",
+                "nav-gpa-calculator": "Calculateur de Moyenne",
+                "nav-about": "À propos de MonGPA",
+                "nav-contact": "Contactez-nous",
+                "lang-ar": "Arabe",
+                "lang-en": "Anglais",
+                "lang-fr": "Français",
+                "theme-toggle": "Changer de thème",
+                "hero-title": "Bienvenue sur MonGPA",
+                "hero-subtitle": "Le premier calculateur de moyenne universitaire pour les étudiants algériens, conçu avec élégance pour suivre facilement vos performances académiques avec précision.",
+                "hero-button": "Commencer à calculer maintenant",
+                "services-title": "Nos Services",
+                "service-1-title": "Calcul précis de la moyenne",
+                "service-1-desc": "Calculez votre moyenne universitaire avec une grande précision basée sur le système d'évaluation algérien.",
+                "service-2-title": "Gestion des notes",
+                "service-2-desc": "Suivez vos notes et vos heures d'étude facilement grâce à une interface élégante et conviviale.",
+                "service-3-title": "Conseils académiques",
+                "service-3-desc": "Obtenez des conseils d'étude personnalisés pour améliorer efficacement vos performances académiques.",
+                "gpa-title": "Calculateur de Moyenne Universitaire",
+                "degree-placeholder": "Sélectionner le niveau d'études",
+                "degree-license": "Licence",
+                "degree-master": "Master",
+                "degree-doctorate": "Doctorat",
+                "year-placeholder": "Sélectionner l'année académique",
+                "semester-placeholder": "Sélectionner le semestre",
+                "semester-first": "Premier Semestre",
+                "semester-second": "Deuxième Semestre",
+                "specialization-placeholder": "Sélectionner la spécialisation",
+                "course-name-placeholder": "Nom du cours",
+                "exam-grade-placeholder": "Note d'examen",
+                "work-grade-placeholder": "Note de travaux dirigés",
+                "coefficient-placeholder": "Coefficient",
+                "add-course": "Ajouter un cours",
+                "calculate-gpa": "Calculer la moyenne",
+                "gpa-result-valid": "Votre moyenne : {{gpa}} sur 20",
+                "gpa-result-invalid": "Veuillez entrer des notes et coefficients valides",
+                "about-title": "À propos de MonGPA",
+                "about-desc": "MonGPA est une plateforme innovante conçue spécifiquement pour les étudiants algériens, visant à simplifier le calcul de la moyenne universitaire et à fournir des outils et conseils pour soutenir votre succès académique de manière moderne et facile.",
+                "contact-title": "Contacter l'équipe MonGPA",
+                "contact-name-placeholder": "Nom",
+                "contact-email-placeholder": "Email",
+                "contact-message-placeholder": "Votre message",
+                "contact-submit": "Envoyer",
+                "footer": "© 2025 MonGPA - Tous droits réservés",
+                courses: {
+                    license: {
+                        'Tronc Commun': {
+                            'Année 1': {
+                                'Premier Semestre': [
+                                    { name: "Comptabilité Financière", coefficient: 3 },
+                                    { name: "Microéconomie", coefficient: 3 },
+                                    { name: "Introduction à l'Économie", coefficient: 3 },
+                                    { name: "Mathématiques", coefficient: 2 },
+                                    { name: "Introduction à la Sociologie des Organisations", coefficient: 1 },
+                                    { name: "Introduction au Droit", coefficient: 1 },
+                                    { name: "Langue Étrangère", coefficient: 1 },
+                                    { name: "Statistiques", coefficient: 2 }
+                                ],
+                                'Deuxième Semestre': [
+                                    { name: "Comptabilité Financière", coefficient: 3 },
+                                    { name: "Microéconomie", coefficient: 3 },
+                                    { name: "Économie de l'Entreprise", coefficient: 2 },
+                                    { name: "Histoire de la Pensée Économique", coefficient: 2 },
+                                    { name: "Statistiques", coefficient: 2 },
+                                    { name: "Mathématiques", coefficient: 2 },
+                                    { name: "Informatique", coefficient: 1 },
+                                    { name: "Droit Commercial", coefficient: 1 },
+                                    { name: "Langue Étrangère", coefficient: 1 }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        };
+        function setLanguage(lang) {
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(element => {
+                const key = element.getAttribute('data-i18n-placeholder');
+                if (translations[lang][key]) {
+                    element.placeholder = translations[lang][key];
+                }
+            });
+            document.querySelectorAll('[data-i18n-title]').forEach(element => {
+                const key = element.getAttribute('data-i18n-title');
+                if (translations[lang][key]) {
+                    element.title = translations[lang][key];
+                }
+            });
+            document.querySelectorAll('[data-i18n-brand]').forEach(element => {
+                const key = 'brand';
+                if (translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                    element.className = `fancy-logo ${lang}`;
+                }
+            });
+            document.title = translations[lang].title;
+            const htmlElement = document.getElementById('html-element');
+            htmlElement.lang = lang;
+            htmlElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            document.querySelector('body').style.textAlign = lang === 'ar' ? 'right' : 'left';
+            document.querySelectorAll('.space-x-reverse').forEach(el => {
+                el.classList.toggle('space-x-4', lang !== 'ar');
+                el.classList.toggle('space-x-reverse', lang === 'ar');
+            });
+            localStorage.setItem('language', lang);
+            document.getElementById('degree').dispatchEvent(new Event('change'));
+        }
+        const savedLanguage = localStorage.getItem('language') || 'ar';
+        setLanguage(savedLanguage);
+        document.getElementById('language-select').value = savedLanguage;
+        document.getElementById('language-select').addEventListener('change', (e) => {
+            setLanguage(e.target.value);
+        });
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const htmlElement = document.documentElement;
+        if (localStorage.getItem('theme') === 'dark') {
+            htmlElement.classList.add('dark');
+            themeIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>';
+        } else {
+            htmlElement.classList.remove('dark');
+            themeIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>';
+        }
+        themeToggleBtn.addEventListener('click', () => {
+            if (htmlElement.classList.contains('dark')) {
+                htmlElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                themeIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>';
+            } else {
+                htmlElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                themeIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>';
+            }
+        });
+        const degreeSelect = document.getElementById('degree');
+        const yearSelect = document.getElementById('year');
+        const semesterSelect = document.getElementById('semester');
+        const specializationSelect = document.getElementById('specialization');
+        const addCourseBtn = document.getElementById('add-course');
+        const calculateGpaBtn = document.getElementById('calculate-gpa');
+        const coursesContainer = document.getElementById('courses-container');
+        const gpaResult = document.getElementById('gpa-result');
+        const coursesData = {
+            license: {
+                years: {
+                    ar: ['السنة الأولى', 'السنة الثانية', 'السنة الثالثة'],
+                    en: ['Year 1', 'Year 2', 'Year 3'],
+                    fr: ['Année 1', 'Année 2', 'Année 3']
+                },
+                semesters: {
+                    ar: ['السداسي الأول', 'السداسي الثاني'],
+                    en: ['First Semester', 'Second Semester'],
+                    fr: ['Premier Semestre', 'Deuxième Semestre']
+                },
+                specializations: {
+                    'السنة الأولى': { ar: ['جذع مشترك'], en: ['Common Core'], fr: ['Tronc Commun'] },
+                    'Year 1': { ar: ['جذع مشترك'], en: ['Common Core'], fr: ['Tronc Commun'] },
+                    'Année 1': { ar: ['جذع مشترك'], en: ['Common Core'], fr: ['Tronc Commun'] },
+                    'السنة الثانية': { ar: [], en: [], fr: [] },
+                    'Year 2': { ar: [], en: [], fr: [] },
+                    'Année 2': { ar: [], en: [], fr: [] },
+                    'السنة الثالثة': { ar: [], en: [], fr: [] },
+                    'Year 3': { ar: [], en: [], fr: [] },
+                    'Année 3': { ar: [], en: [], fr: [] }
+                },
+                courses: translations
+            },
+            master: {
+                years: {
+                    ar: ['السنة الأولى', 'السنة الثانية'],
+                    en: ['Year 1', 'Year 2'],
+                    fr: ['Année 1', 'Année 2']
+                },
+                semesters: {
+                    ar: ['السداسي الأول', 'السداسي الثاني'],
+                    en: ['First Semester', 'Second Semester'],
+                    fr: ['Premier Semestre', 'Deuxième Semestre']
+                },
+                specializations: {
+                    'السنة الأولى': { ar: [], en: [], fr: [] },
+                    'Year 1': { ar: [], en: [], fr: [] },
+                    'Année 1': { ar: [], en: [], fr: [] },
+                    'السنة الثانية': { ar: [], en: [], fr: [] },
+                    'Year 2': { ar: [], en: [], fr: [] },
+                    'Année 2': { ar: [], en: [], fr: [] }
+                },
+                courses: { 'جذع مشترك': { 'السنة الأولى': { 'السداسي الأول': [], 'السداسي الثاني': [] } } }
+            },
+            doctorate: {
+                years: {
+                    ar: ['السنة الأولى', 'السنة الثانية', 'السنة الثالثة'],
+                    en: ['Year 1', 'Year 2', 'Year 3'],
+                    fr: ['Année 1', 'Année 2', 'Année 3']
+                },
+                semesters: {
+                    ar: ['السداسي الأول', 'السداسي الثاني'],
+                    en: ['First Semester', 'Second Semester'],
+                    fr: ['Premier Semestre', 'Deuxième Semestre']
+                },
+                specializations: {
+                    'السنة الأولى': { ar: [], en: [], fr: [] },
+                    'Year 1': { ar: [], en: [], fr: [] },
+                    'Année 1': { ar: [], en: [], fr: [] },
+                    'السنة الثانية': { ar: [], en: [], fr: [] },
+                    'Year 2': { ar: [], en: [], fr: [] },
+                    'Année 2': { ar: [], en: [], fr: [] },
+                    'السنة الثالثة': { ar: [], en: [], fr: [] },
+                    'Year 3': { ar: [], en: [], fr: [] },
+                    'Année 3': { ar: [], en: [], fr: [] }
+                },
+                courses: { 'جذع مشترك': { 'السنة الأولى': { 'السداسي الأول': [], 'السداسي الثاني': [] } } }
+            }
+        };
+        degreeSelect.addEventListener('change', () => {
+            const degree = degreeSelect.value;
+            const lang = document.getElementById('language-select').value;
+            yearSelect.innerHTML = `<option value="" disabled selected>${translations[lang]['year-placeholder']}</option>`;
+            semesterSelect.innerHTML = `<option value="" disabled selected>${translations[lang]['semester-placeholder']}</option>`;
+            specializationSelect.innerHTML = `<option value="" disabled selected>${translations[lang]['specialization-placeholder']}</option>`;
+            coursesContainer.innerHTML = '';
+            coursesContainer.classList.add('hidden');
+            addCourseBtn.classList.add('hidden');
+            calculateGpaBtn.classList.add('hidden');
+            gpaResult.textContent = '';
+            yearSelect.disabled = false;
+            semesterSelect.disabled = true;
+            specializationSelect.disabled = true;
+            if (degree === 'license') {
+                const years = coursesData[degree].years[lang];
+                years.forEach(year => {
+                    const option = document.createElement('option');
+                    option.value = year;
+                    option.textContent = year;
+                    if (year !== (lang === 'ar' ? 'السنة الأولى' : lang === 'en' ? 'Year 1' : 'Année 1')) {
+                        option.disabled = true;
+                    }
+                    yearSelect.appendChild(option);
+                });
+            } else {
+                yearSelect.disabled = true;
+            }
+            updateCourses();
+        });
+        yearSelect.addEventListener('change', () => {
+            const degree = degreeSelect.value;
+            const lang = document.getElementById('language-select').value;
+            semesterSelect.innerHTML = `<option value="" disabled selected>${translations[lang]['semester-placeholder']}</option>`;
+            specializationSelect.innerHTML = `<option value="" disabled selected>${translations[lang]['specialization-placeholder']}</option>`;
+            coursesContainer.innerHTML = '';
+            coursesContainer.classList.add('hidden');
+            addCourseBtn.classList.add('hidden');
+            calculateGpaBtn.classList.add('hidden');
+            gpaResult.textContent = '';
+            semesterSelect.disabled = false;
+            specializationSelect.disabled = true;
+            if (degree === 'license' && yearSelect.value === (lang === 'ar' ? 'السنة الأولى' : lang === 'en' ? 'Year 1' : 'Année 1')) {
+                const semesters = coursesData[degree].semesters[lang];
+                semesters.forEach((semester, index) => {
+                    const option = document.createElement('option');
+                    option.value = index === 0 ? 'first' : 'second';
+                    option.textContent = semester;
+                    semesterSelect.appendChild(option);
+                });
+            } else {
+                semesterSelect.disabled = true;
+            }
+            updateCourses();
+        });
+        semesterSelect.addEventListener('change', () => {
+            const degree = degreeSelect.value;
+            const year = yearSelect.value;
+            const lang = document.getElementById('language-select').value;
+            specializationSelect.innerHTML = `<option value="" disabled selected>${translations[lang]['specialization-placeholder']}</option>`;
+            coursesContainer.innerHTML = '';
+            coursesContainer.classList.add('hidden');
+            addCourseBtn.classList.add('hidden');
+            calculateGpaBtn.classList.add('hidden');
+            gpaResult.textContent = '';
+            specializationSelect.disabled = true;
+            if (degree === 'license' && year === (lang === 'ar' ? 'السنة الأولى' : lang === 'en' ? 'Year 1' : 'Année 1')) {
+                specializationSelect.disabled = false;
+                const specializations = coursesData[degree].specializations[year][lang];
+                specializations.forEach(spec => {
+                    const option = document.createElement('option');
+                    option.value = spec;
+                    option.textContent = spec;
+                    specializationSelect.appendChild(option);
+                });
+            }
+            updateCourses();
+        });
+        function updateCourses() {
+            const degree = degreeSelect.value;
+            const year = yearSelect.value;
+            const semester = semesterSelect.value;
+            const specialization = specializationSelect.value;
+            const lang = document.getElementById('language-select').value;
+            coursesContainer.innerHTML = `
+                <div class="course-header">
+                    <span data-i18n="course-name-placeholder">${translations[lang]['course-name-placeholder']}</span>
+                    <span data-i18n="exam-grade-placeholder">${translations[lang]['exam-grade-placeholder']}</span>
+                    <span data-i18n="work-grade-placeholder">${translations[lang]['work-grade-placeholder']}</span>
+                    <span data-i18n="coefficient-placeholder">${translations[lang]['coefficient-placeholder']}</span>
+                </div>
+            `;
+            gpaResult.textContent = '';
+            if (degree === 'license' && year === (lang === 'ar' ? 'السنة الأولى' : lang === 'en' ? 'Year 1' : 'Année 1') && specialization === (lang === 'ar' ? 'جذع مشترك' : lang === 'en' ? 'Common Core' : 'Tronc Commun')) {
+                const semesterKey = semester === 'first' ? (lang === 'ar' ? 'السداسي الأول' : lang === 'en' ? 'First Semester' : 'Premier Semestre') : (lang === 'ar' ? 'السداسي الثاني' : lang === 'en' ? 'Second Semester' : 'Deuxième Semestre');
+                const courses = translations[lang].courses[degree][specialization][year][semesterKey];
+                courses.forEach(course => {
+                    const courseDiv = document.createElement('div');
+                    courseDiv.className = 'course';
+                    courseDiv.innerHTML = `
+                        <div class="relative">
+                            <input type="text" value="${course.name}" class="w-full p-2 sm:p-3 rounded-lg bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-gray-200 focus:outline-none border-none text-base shadow-input-mobile" readonly aria-label="اسم المادة">
+                        </div>
+                        <input type="number" placeholder="0-20" min="0" max="20" step="0.01" class="w-full p-2 sm:p-3 rounded-lg bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-gray-200 focus:outline-none border-none text-base shadow-input-mobile" aria-label="درجة الإختبار">
+                        <input type="number" placeholder="0-20" min="0" max="20" step="0.01" class="w-full p-2 sm:p-3 rounded-lg bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-gray-200 focus:outline-none border-none text-base shadow-input-mobile" aria-label="درجة الأعمال الموجهة">
+                        <input type="number" value="${course.coefficient}" class="w-full p-2 sm:p-3 rounded-lg bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-gray-200 focus:outline-none border-none text-base shadow-input-mobile" readonly aria-label="المعامل">
+                    `;
+                    coursesContainer.appendChild(courseDiv);
+                });
+                coursesContainer.classList.remove('hidden');
+                addCourseBtn.classList.remove('hidden');
+                calculateGpaBtn.classList.remove('hidden');
+            } else {
+                coursesContainer.classList.add('hidden');
+                addCourseBtn.classList.add('hidden');
+                calculateGpaBtn.classList.add('hidden');
+            }
+        }
+        specializationSelect.addEventListener('change', updateCourses);
+        addCourseBtn.addEventListener('click', () => {
+            const lang = document.getElementById('language-select').value;
+            const courseDiv = document.createElement('div');
+            courseDiv.className = 'course';
+            courseDiv.innerHTML = `
+                <div class="relative">
+                    <input type="text" placeholder="${translations[lang]['course-name-placeholder']}" class="w-full p-2 sm:p-3 rounded-lg bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-gray-200 focus:outline-none border-none text-base shadow-input-mobile" aria-label="اسم المادة">
+                </div>
+                <input type="number" placeholder="0-20" min="0" max="20" step="0.01" class="w-full p-2 sm:p-3 rounded-lg bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-gray-200 focus:outline-none border-none text-base shadow-input-mobile" aria-label="درجة الإختبار">
+                <input type="number" placeholder="0-20" min="0" max="20" step="0.01" class="w-full p-2 sm:p-3 rounded-lg bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-gray-200 focus:outline-none border-none text-base shadow-input-mobile" aria-label="درجة الأعمال الموجهة">
+                <input type="number" placeholder="${translations[lang]['coefficient-placeholder']}" min="1" class="w-full p-2 sm:p-3 rounded-lg bg-gray-50 dark:bg-gray-700 text-gray-900 dark:text-gray-200 focus:outline-none border-none text-base shadow-input-mobile" aria-label="المعامل">
+            `;
+            coursesContainer.appendChild(courseDiv);
+        });
+        calculateGpaBtn.addEventListener('click', () => {
+            const lang = document.getElementById('language-select').value;
+            const courses = document.querySelectorAll('.course');
+            let totalPoints = 0;
+            let totalCoefficients = 0;
+            let isValid = true;
+            courses.forEach(course => {
+                const courseName = course.children[0].querySelector('input').value.trim();
+                const examGrade = parseFloat(course.children[1].value);
+                const workGrade = parseFloat(course.children[2].value);
+                const coefficient = parseInt(course.children[3].value);
+                if (!courseName || isNaN(examGrade) || isNaN(workGrade) || isNaN(coefficient) ||
+                    examGrade < 0 || examGrade > 20 || workGrade < 0 || workGrade > 20 || coefficient <= 0) {
+                    isValid = false;
+                } else {
+                    const finalGrade = (examGrade * 0.6 + workGrade * 0.4);
+                    totalPoints += finalGrade * coefficient;
+                    totalCoefficients += coefficient;
+                }
+            });
+            if (isValid && totalCoefficients > 0) {
+                const gpa = (totalPoints / totalCoefficients).toFixed(2);
+                gpaResult.textContent = translations[lang]['gpa-result-valid'].replace('{{gpa}}', gpa);
+                gpaResult.classList.add('animate-pulse');
+                setTimeout(() => gpaResult.classList.remove('animate-pulse'), 1500);
+            } else {
+                gpaResult.textContent = translations[lang]['gpa-result-invalid'];
+                gpaResult.classList.add('animate-pulse');
+                setTimeout(() => gpaResult.classList.remove('animate-pulse'), 1500);
+            }
+        });
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.animate-on-scroll').forEach(element => {
+            observer.observe(element);
+        });
+    </script>
+</body>
+</html>
